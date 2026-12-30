@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'employees_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -663,20 +664,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
           controller: widget.controller,
           onOpenSettings: () => _navigateTo(5),
         );
-      case 1:
-        return PlaceholderModuleScreen(
-          title: 'إدارة شؤون الموظفين',
-          icon: Icons.people_alt_rounded,
-          description:
-              'سيتم في المرحلة القادمة بناء قاعدة بيانات الموظفين الكاملة شاملة البيانات الوظيفية، العقود، الأجور الأساسية والمتغيرة، والأجر التأميني.',
-          plannedFeatures: const [
-            'ملف موظف متكامل وبيانات التعيين والرقم القومي والتأميني',
-            'ربط تلقائي مع الحد الأدنى والأقصى للأجر التأميني من الإعدادات',
-            'استيراد وتصدير بيانات الموظفين',
-          ],
-          onBackToDashboard: () => _navigateTo(0),
-          onOpenSettings: () => _navigateTo(5),
-        );
+        case 1:
+  return EmployeesScreen();
+
       case 2:
         return PlaceholderModuleScreen(
           title: 'البصمة والورديات',
