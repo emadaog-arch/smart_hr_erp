@@ -185,7 +185,8 @@ class DelayTier {
     final customLabel = json['label']?.toString();
     final generatedLabel = maxVal == null
         ? 'أكثر من $minVal دقيقة'
-        : 'من $minMinutes إلى $maxVal دقيقة';
+                : 'من $minVal إلى $maxVal دقيقة';
+
 
     return DelayTier(
       minMinutes: minVal,
