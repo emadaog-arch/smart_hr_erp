@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'employees_screen.dart';
 import 'attendance_screen.dart';
 import 'leaves_screen.dart';
+import 'payroll_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -675,19 +676,8 @@ case 3:
   return LeavesScreen();
 
       case 4:
-        return PlaceholderModuleScreen(
-          title: 'الرواتب والتقارير المالية',
-          icon: Icons.receipt_long_rounded,
-          description:
-              'محرك احتساب الرواتب الشهرية (Payroll Engine) وفق قانون التأمينات 148 وضريبة كسب العمل.',
-          plannedFeatures: const [
-            'مفردات راتب تفصيلية (Payslip) لكل موظف قابلة للطباعة',
-            'حساب تلقائي لحصة الموظف والشركة في التأمينات الاجتماعية',
-            'حساب شرائح ضريبة كسب العمل بعد خصم حد الإعفاء الشخصي السنوي',
-          ],
-          onBackToDashboard: () => _navigateTo(0),
-          onOpenSettings: () => _navigateTo(5),
-        );
+  return PayrollScreen();
+
       case 5:
       default:
         return SettingsAndLicenseScreen(controller: widget.controller);
