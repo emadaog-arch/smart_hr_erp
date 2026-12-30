@@ -7,6 +7,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'employees_screen.dart';
+import 'attendance_screen.dart';
+import 'leaves_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -668,33 +670,10 @@ class _MainShellScreenState extends State<MainShellScreen> {
   return EmployeesScreen();
 
       case 2:
-        return PlaceholderModuleScreen(
-          title: 'البصمة والورديات',
-          icon: Icons.fingerprint_rounded,
-          description:
-              'وحدة متابعة الحضور والانصراف وتوزيع الورديات مع تطبيق لوائح التأخير والإضافي المحددة في الإعدادات تلقائياً.',
-          plannedFeatures: const [
-            'استيراد سجلات البصمة من أجهزة الحضور (CSV / Excel)',
-            'حساب دقائق التأخير وتطبيق شرائح الخصم المرنة آلياً',
-            'احتساب ساعات الإضافي النهاري والليلي والعطلات وفق القانون المختار',
-          ],
-          onBackToDashboard: () => _navigateTo(0),
-          onOpenSettings: () => _navigateTo(5),
-        );
-      case 3:
-        return PlaceholderModuleScreen(
-          title: 'إدارة الإجازات والأذونات',
-          icon: Icons.event_available_rounded,
-          description:
-              'متابعة الأرصدة السنوية والاعتيادية والعارضة والمرضية وإدارة موافقات المديرين.',
-          plannedFeatures: const [
-            'حساب تلقائي لأرصدة الإجازات وفق سنوات الخدمة',
-            'طلبات الأذونات الصباحية والمسائية وربطها بالتأخيرات',
-            'تقويم الإجازات الرسمية والعطلات السنوية',
-          ],
-          onBackToDashboard: () => _navigateTo(0),
-          onOpenSettings: () => _navigateTo(5),
-        );
+  return AttendanceScreen();
+case 3:
+  return LeavesScreen();
+
       case 4:
         return PlaceholderModuleScreen(
           title: 'الرواتب والتقارير المالية',
