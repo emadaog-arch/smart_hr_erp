@@ -431,16 +431,14 @@ class _SmartHrErpAppState extends State<SmartHrErpApp> {
     );
 
     final cairoTheme = baseTheme.copyWith(
-      textTheme: GoogleFonts.cairoTextTheme(baseTheme.textTheme).apply(
-        bodyColor: AppColors.textPrimary,
-        displayColor: AppColors.textPrimary,
-      ),
+      
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.white,
         foregroundColor: AppColors.navy,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.cairo(
+        titleTextStyle: TextStyle(
+
           fontSize: 18,
           fontWeight: FontWeight.w700,
           color: AppColors.navy,
